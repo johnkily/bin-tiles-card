@@ -12,6 +12,8 @@ One tile per bin with “in 5 days”, a two-week strip and a line “Next: Pape
 
 ⭐ *Like it? A star on GitHub helps other people find the card.*
 
+*✅ Tested on our test instance with Home Assistant 2026.12.*
+
 ## Installation
 
 ### Marketplace (formerly HACS)
