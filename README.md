@@ -20,7 +20,11 @@ One tile per bin with “in 5 days”, a two-week strip and a line “Next: Pape
 
 [![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=johnkily&repository=bin-tiles-card&category=plugin)
 
-Download it and reload the browser or app.
+1. Click the button. The first time, confirm the notice about community items.
+2. **Connect GitHub:** Home Assistant asks for this with cards that aren't in the official list yet. You need a free GitHub account and enter the code shown once. Then click the button again.
+3. **Install**, then **Reload**.
+
+The card has been submitted to the official list. Once it's accepted, step 2 goes away.
 
 ### Manual
 
@@ -30,7 +34,7 @@ Download it and reload the browser or app.
 
 ## Setup
 
-*Add card → Bin Tiles* and pick your waste calendar. Or *Manual*:
+*Add card → By card → Müll-Kacheln / Bin Tiles* and pick your waste calendar. Or *Manual*:
 
 ```yaml
 type: custom:bin-tiles-card
@@ -86,13 +90,19 @@ Je Tonne eine Kachel mit „in 5 Tagen“, darunter ein Zwei-Wochen-Streifen und
 
 [![Im Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=johnkily&repository=bin-tiles-card&category=plugin)
 
-Der Knopf öffnet die Karte im **Marketplace** (früher HACS). Dort herunterladen und danach Browser oder App neu laden. Über die Suche findest du sie noch nicht, die Aufnahme läuft gerade.
+Der Knopf öffnet die Karte im **Marketplace** (früher HACS).
+
+1. Auf den Knopf tippen. Beim ersten Mal den Hinweis zu Erweiterungen aus der Community bestätigen.
+2. **GitHub verbinden:** Das verlangt Home Assistant bei Karten, die noch nicht in der offiziellen Liste stehen. Du brauchst ein kostenloses GitHub-Konto und gibst dort einmal den angezeigten Code ein. Danach noch mal auf den Knopf tippen.
+3. **Installieren**, danach **Neu laden**.
+
+Die Aufnahme in die offizielle Liste ist beantragt. Sobald sie durch ist, entfällt Schritt 2.
 
 Von Hand: `bin-tiles-card.js` nach `/config/www/`, als Ressource `/local/bin-tiles-card.js?v=1` (JavaScript-Modul) eintragen.
 
 ### Einrichten
 
-*Karte hinzufügen → Bin Tiles*, Abfallkalender auswählen. Oder *Manuell*:
+*Karte hinzufügen → Nach Karte → Müll-Kacheln / Bin Tiles*, Abfallkalender auswählen. Oder *Manuell*:
 
 ```yaml
 type: custom:bin-tiles-card
