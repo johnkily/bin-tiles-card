@@ -84,7 +84,11 @@ Je Tonne eine Kachel mit „in 5 Tagen“, darunter ein Zwei-Wochen-Streifen und
 
 ### Installation
 
-Im **Marketplace** (früher HACS) nach **Bin Tiles** suchen, herunterladen, Browser oder App neu laden. Von Hand: `bin-tiles-card.js` nach `/config/www/`, als Ressource `/local/bin-tiles-card.js?v=1` (JavaScript-Modul) eintragen.
+[![Im Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=johnkily&repository=bin-tiles-card&category=plugin)
+
+Der Knopf öffnet die Karte im **Marketplace** (früher HACS). Dort herunterladen und danach Browser oder App neu laden. Über die Suche findest du sie noch nicht, die Aufnahme läuft gerade.
+
+Von Hand: `bin-tiles-card.js` nach `/config/www/`, als Ressource `/local/bin-tiles-card.js?v=1` (JavaScript-Modul) eintragen.
 
 ### Einrichten
 
@@ -111,7 +115,7 @@ Heißen deine Termine anders oder hast du andere Tonnen, gib sie unter `bins` (o
 
 Die Erinnerung am Vorabend mit Knopf „Rausgestellt“ macht der Blueprint [Müll – Erinnerung](https://github.com/johnkily/ha-blueprints/blob/main/docs/muell.md). Er setzt denselben Datums-Helfer, die Karte zeigt dann „✓ Draußen“.
 
-Wie die Karte bei uns im Alltag läuft, steht im Blog: [Kily's World](https://kilysworld.com).
+Wie wir das im Alltag nutzen, steht im Blog: [Müllkalender in Home Assistant](https://kilysworld.com/2026/10/28/welche-tonne-muss-raus-muell-karte-und-erinnerung-fuer-home-assistant/).
 
 ---
 
