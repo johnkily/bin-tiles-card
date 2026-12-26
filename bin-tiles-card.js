@@ -21,7 +21,7 @@
  *
  * MIT-Lizenz · https://github.com/johnkily/bin-tiles-card
  */
-const BT_VERSION = "1.0.0";
+const BT_VERSION = "1.0.1";
 
 const BT_TEXTE = {
   de: {
@@ -259,7 +259,7 @@ class BinTilesCard extends HTMLElement {
   _faellig(daten) {
     if (!this._raus || !this._hass.states[this._raus] || !daten || !daten.naechste.length) return null;
     const n = daten.naechste[0];
-    if (n.tage > 1 || this._hass.states[this._raus].state === n.iso) return null;
+    if (n.tage > 1 || this._hass.states[this._raus].state.slice(0, 10) === n.iso) return null;
     const namen = daten.naechste.filter((t) => t.tage === n.tage).map((t) => this._tonnen[t.i].name);
     return { iso: n.iso, namen: namen.join(this._t.und) };
   }
@@ -299,7 +299,7 @@ class BinTilesCard extends HTMLElement {
   _karte(daten) {
     const t = this._t;
     const tonnen = this._tonnen;
-    const RAUS = this._raus && this._hass.states[this._raus] ? this._hass.states[this._raus].state : "";
+    const RAUS = this._raus && this._hass.states[this._raus] ? this._hass.states[this._raus].state.slice(0, 10) : "";
     const faellig = this._faellig(daten);
     const erste = daten.naechste[0];
 
