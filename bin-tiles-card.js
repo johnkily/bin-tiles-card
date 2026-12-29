@@ -21,11 +21,12 @@
  *
  * MIT-Lizenz · https://github.com/johnkily/bin-tiles-card
  */
-const BT_VERSION = "1.0.2";
+const BT_VERSION = "1.0.3";
 
 const BT_TEXTE = {
   de: {
     tage: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
+    datum: (d) => d.getDate() + "." + (d.getMonth() + 1) + ".",
     heute: "Heute", morgen: "Morgen", inTagen: (n) => n + " Tage", draussen: "✓ Draußen",
     naechstes: "Als Nächstes", wannHeute: "heute", wannMorgen: "morgen", wannIn: (n) => "in " + n + " Tagen",
     steht: "✓ steht draußen", abend: "heute Abend rausstellen!", tippen: "antippen, wenn sie draußen ist",
@@ -44,6 +45,7 @@ const BT_TEXTE = {
   },
   en: {
     tage: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+    datum: (d) => d.getDate() + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getMonth()],
     heute: "Today", morgen: "Tomorrow", inTagen: (n) => n + " days", draussen: "✓ Out",
     naechstes: "Next", wannHeute: "today", wannMorgen: "tomorrow", wannIn: (n) => "in " + n + " days",
     steht: "✓ it's out", abend: "put it out tonight!", tippen: "tap once it's out",
@@ -314,7 +316,7 @@ class BinTilesCard extends HTMLElement {
     for (const n of daten.naechste) {
       const c = tonnen[n.i];
       let label = t.inTagen(n.tage);
-      let tag = t.tage[n.d.getDay()] + " " + n.d.getDate() + "." + (n.d.getMonth() + 1) + ".";
+      let tag = t.tage[n.d.getDay()] + " " + t.datum(n.d);
       let stil = "background:" + c.bg + ";";
       let klasse = "kachel";
       let pill = c.pill, schrift = "#fff";
@@ -358,7 +360,7 @@ class BinTilesCard extends HTMLElement {
     const zeile = '<div class="zeile">'
       + gleich.map((x) => '<ha-icon icon="' + btEsc(tonnen[x.i].icon) + '" style="color:' + btEsc(tonnen[x.i].farbe) + '"></ha-icon>').join("")
       + "<span>" + t.naechstes + ": <b>" + gleich.map((x) => btEsc(tonnen[x.i].name)).join(" + ") + "</b> · "
-      + t.tage[erste.d.getDay()] + " " + erste.d.getDate() + "." + (erste.d.getMonth() + 1) + ". · " + wann + hinweis + "</span></div>";
+      + t.tage[erste.d.getDay()] + " " + t.datum(erste.d) + " · " + wann + hinweis + "</span></div>";
 
     return '<ha-card class="' + (faellig ? "tippbar" : "") + '">'
       + '<div class="kacheln">' + kacheln + "</div>"
