@@ -21,7 +21,7 @@
  *
  * MIT-Lizenz · https://github.com/johnkily/bin-tiles-card
  */
-const BT_VERSION = "1.0.1";
+const BT_VERSION = "1.0.2";
 
 const BT_TEXTE = {
   de: {
@@ -77,6 +77,13 @@ function btRgb(farbe) {
   let h = m[1];
   if (h.length === 3) h = h.split("").map((c) => c + c).join("");
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
+}
+// Farben aus der Konfiguration landen in style="…": nur echte Farben durchlassen, sonst die Vorgabe
+const BT_FARBE = /^(#[0-9a-f]{3,8}|[a-z]+|((rgb|hsl)a?|hwb|(ok)?(lab|lch))\([\w\s.,%\/+-]+\)|var\(--[\w-]+(,\s*#?[\w\s.%-]+)?\))$/i;
+function btFarbe(wert, vorgabe) {
+  let f = String(wert == null ? "" : wert).trim();
+  if (/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(f)) f = "#" + f;
+  return BT_FARBE.test(f) && CSS.supports("color", f) ? f : vorgabe;
 }
 const btDunkler = (rgb, f) => "rgb(" + rgb.map((x) => Math.round(x * f)).join(",") + ")";
 
@@ -168,7 +175,7 @@ class BinTilesCard extends HTMLElement {
       const nm = String(b.name || "").toLowerCase();
       const vorlage = (nm && std.find((v) => btWoerter(v.keywords).plus.some((w) => nm.includes(w) || w.includes(nm))))
         || std[i] || std[std.length - 1];
-      const farbe = b.color || b.farbe || vorlage.color;
+      const farbe = btFarbe(b.color || b.farbe, vorlage.color);
       const rgb = btRgb(farbe);
       const wieVorlage = farbe === vorlage.color;   // Standardfarbe: genau die Töne der bisherigen Karte
       return {
@@ -176,7 +183,7 @@ class BinTilesCard extends HTMLElement {
         icon: b.icon || vorlage.icon,
         farbe: farbe,
         glow: rgb.join(","),
-        pill: b.pill || (wieVorlage ? vorlage.pill : btDunkler(rgb, 0.55)),
+        pill: btFarbe(b.pill, null) || (wieVorlage ? vorlage.pill : btDunkler(rgb, 0.55)),
         bg: wieVorlage ? vorlage.bg : "linear-gradient(145deg, rgba(" + btDunkler(rgb, 0.85).slice(4, -1) + ",.4) 0%, rgba("
           + btDunkler(rgb, 0.5).slice(4, -1) + ",.18) 100%)",
         woerter: btWoerter(b.keywords != null ? b.keywords : (b.woerter != null ? b.woerter : (b.name ? b.name : vorlage.keywords))),
@@ -321,10 +328,10 @@ class BinTilesCard extends HTMLElement {
         stil = "background:" + c.bg + ";border-color:rgba(" + c.glow + ",.9);box-shadow:inset 0 0 0 1px rgba(" + c.glow + ",.45),0 0 12px rgba(" + c.glow + ",.4);";
         pill = "rgba(255,255,255,.92)"; schrift = "#1b5e20";
       }
-      kacheln += '<div class="' + klasse + '" style="' + stil + '">'
+      kacheln += '<div class="' + klasse + '" style="' + btEsc(stil) + '">'
         + '<ha-icon icon="' + btEsc(c.icon) + '" style="color:' + btEsc(c.farbe) + '"></ha-icon>'
         + '<div class="name">' + btEsc(c.name) + "</div>"
-        + '<div class="pill" style="background:' + pill + ";color:" + schrift + '">' + btEsc(label) + "</div>"
+        + '<div class="pill" style="background:' + btEsc(pill) + ";color:" + schrift + '">' + btEsc(label) + "</div>"
         + '<div class="tag">' + btEsc(tag) + "</div></div>";
     }
 
@@ -339,7 +346,7 @@ class BinTilesCard extends HTMLElement {
         : (farben[0] || "rgba(127,127,127,.12)");
       const we = d.getDay() === 0 || d.getDay() === 6;
       band += '<div class="tagfeld"><div class="wt" style="opacity:' + (we ? 0.65 : 0.4) + '">' + t.tage[d.getDay()] + "</div>"
-        + '<div class="feld' + (i === 0 ? " jetzt" : "") + (farben.length ? " voll" : "") + '" style="background:' + fuellung + '">' + d.getDate() + "</div></div>";
+        + '<div class="feld' + (i === 0 ? " jetzt" : "") + (farben.length ? " voll" : "") + '" style="background:' + btEsc(fuellung) + '">' + d.getDate() + "</div></div>";
     }
 
     const gleich = daten.naechste.filter((x) => x.tage === erste.tage);
