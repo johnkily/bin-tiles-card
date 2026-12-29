@@ -21,10 +21,9 @@ One tile per bin with “in 5 days”, a two-week strip and a line “Next: Pape
 [![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=johnkily&repository=bin-tiles-card&category=plugin)
 
 1. Click the button. The first time, confirm the notice about community items.
-2. **Connect GitHub:** Home Assistant asks for this with cards that aren't in the official list yet. You need a free GitHub account and enter the code shown once. Then click the button again.
-3. **Install**, then **Reload**.
+2. **Install**, then **Reload**.
 
-The card has been submitted to the official list. Once it's accepted, step 2 goes away.
+The card is in the official list, so you can also just search the Marketplace for “Bin Tiles”.
 
 ### Manual
 
@@ -93,10 +92,9 @@ Je Tonne eine Kachel mit „in 5 Tagen“, darunter ein Zwei-Wochen-Streifen und
 Der Knopf öffnet die Karte im **Marketplace** (früher HACS).
 
 1. Auf den Knopf tippen. Beim ersten Mal den Hinweis zu Erweiterungen aus der Community bestätigen.
-2. **GitHub verbinden:** Das verlangt Home Assistant bei Karten, die noch nicht in der offiziellen Liste stehen. Du brauchst ein kostenloses GitHub-Konto und gibst dort einmal den angezeigten Code ein. Danach noch mal auf den Knopf tippen.
-3. **Installieren**, danach **Neu laden**.
+2. **Installieren**, danach **Neu laden**.
 
-Die Aufnahme in die offizielle Liste ist beantragt. Sobald sie durch ist, entfällt Schritt 2.
+Die Karte steht in der offiziellen Liste, du findest sie im Marketplace also auch über die Suche nach „Bin Tiles“.
 
 Von Hand: `bin-tiles-card.js` nach `/config/www/`, als Ressource `/local/bin-tiles-card.js?v=1` (JavaScript-Modul) eintragen.
 
