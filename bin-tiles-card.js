@@ -21,7 +21,7 @@
  *
  * MIT-Lizenz · https://github.com/johnkily/bin-tiles-card
  */
-const BT_VERSION = "1.0.3";
+const BT_VERSION = "1.0.4";
 
 const BT_TEXTE = {
   de: {
@@ -265,10 +265,19 @@ class BinTilesCard extends HTMLElement {
     return { naechste, alle: kuenftig, heute };
   }
 
+  // Der Helfer merkt sich das letzte bestätigte Abholdatum – alles bis dahin war draußen, auch die Tonne vom Vortag
+  _rausDatum() {
+    const s = this._raus && this._hass.states[this._raus];
+    const d = s ? String(s.state).slice(0, 10) : "";
+    return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : "";
+  }
+
+  // nächste noch nicht bestätigte Tonne, wenn sie heute oder morgen dran ist
   _faellig(daten) {
     if (!this._raus || !this._hass.states[this._raus] || !daten || !daten.naechste.length) return null;
-    const n = daten.naechste[0];
-    if (n.tage > 1 || this._hass.states[this._raus].state.slice(0, 10) === n.iso) return null;
+    const raus = this._rausDatum();
+    const n = daten.naechste.find((x) => x.iso > raus);
+    if (!n || n.tage > 1) return null;
     const namen = daten.naechste.filter((t) => t.tage === n.tage).map((t) => this._tonnen[t.i].name);
     return { iso: n.iso, namen: namen.join(this._t.und) };
   }
@@ -308,7 +317,7 @@ class BinTilesCard extends HTMLElement {
   _karte(daten) {
     const t = this._t;
     const tonnen = this._tonnen;
-    const RAUS = this._raus && this._hass.states[this._raus] ? this._hass.states[this._raus].state.slice(0, 10) : "";
+    const RAUS = this._rausDatum();
     const faellig = this._faellig(daten);
     const erste = daten.naechste[0];
 
@@ -325,7 +334,7 @@ class BinTilesCard extends HTMLElement {
       }
       if (n.tage <= 0) { label = t.heute; tag = ""; klasse += " heute"; stil += "--glow-color:" + c.farbe + ";"; }
       else if (n.tage === 1) { label = t.morgen; tag = ""; klasse += " morgen"; }
-      if (n.tage <= 1 && RAUS === n.iso) {      // rausgestellt: Haken statt Wackeln
+      if (n.tage <= 1 && n.iso <= RAUS) {      // rausgestellt: Haken statt Wackeln
         label = t.draussen; tag = ""; klasse = "kachel";
         stil = "background:" + c.bg + ";border-color:rgba(" + c.glow + ",.9);box-shadow:inset 0 0 0 1px rgba(" + c.glow + ",.45),0 0 12px rgba(" + c.glow + ",.4);";
         pill = "rgba(255,255,255,.92)"; schrift = "#1b5e20";
@@ -351,16 +360,18 @@ class BinTilesCard extends HTMLElement {
         + '<div class="feld' + (i === 0 ? " jetzt" : "") + (farben.length ? " voll" : "") + '" style="background:' + btEsc(fuellung) + '">' + d.getDate() + "</div></div>";
     }
 
-    const gleich = daten.naechste.filter((x) => x.tage === erste.tage);
-    const wann = erste.tage <= 0 ? t.wannHeute : (erste.tage === 1 ? t.wannMorgen : t.wannIn(erste.tage));
-    const draussen = erste.tage <= 1 && RAUS === erste.iso;
+    // steht die Tonne von heute schon draußen und morgen ist die nächste dran, geht es in der Zeile um die nächste
+    const ziel = (faellig && daten.naechste.find((x) => x.iso === faellig.iso)) || erste;
+    const gleich = daten.naechste.filter((x) => x.tage === ziel.tage);
+    const wann = ziel.tage <= 0 ? t.wannHeute : (ziel.tage === 1 ? t.wannMorgen : t.wannIn(ziel.tage));
+    const draussen = ziel.tage <= 1 && ziel.iso <= RAUS;
     const hinweis = (draussen ? ' · <b class="gruen">' + t.steht + "</b>"
-      : ((erste.tage === 1 && new Date().getHours() >= this._abendStunde) ? " · <b>" + t.abend + "</b>" : ""))
+      : ((ziel.tage === 1 && new Date().getHours() >= this._abendStunde) ? " · <b>" + t.abend + "</b>" : ""))
       + (faellig ? ' <span class="leise">· ' + t.tippen + "</span>" : "");
     const zeile = '<div class="zeile">'
       + gleich.map((x) => '<ha-icon icon="' + btEsc(tonnen[x.i].icon) + '" style="color:' + btEsc(tonnen[x.i].farbe) + '"></ha-icon>').join("")
       + "<span>" + t.naechstes + ": <b>" + gleich.map((x) => btEsc(tonnen[x.i].name)).join(" + ") + "</b> · "
-      + t.tage[erste.d.getDay()] + " " + t.datum(erste.d) + " · " + wann + hinweis + "</span></div>";
+      + t.tage[ziel.d.getDay()] + " " + t.datum(ziel.d) + " · " + wann + hinweis + "</span></div>";
 
     return '<ha-card class="' + (faellig ? "tippbar" : "") + '">'
       + '<div class="kacheln">' + kacheln + "</div>"
