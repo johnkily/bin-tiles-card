@@ -2,7 +2,7 @@
 
 [![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=johnkily&repository=bin-tiles-card&category=plugin)
 
-<p align="center"><img src="images/karte.png" alt="Bin tiles card: paper put out today, recycling tomorrow, organic and general waste in 5 days, two-week strip below" width="70%"></p>
+<p align="center"><img src="images/card_en.png" alt="Bin tiles card in English: recycling is due tomorrow and wobbles, paper in 3 days, general and garden waste in 4 days, glass in 9 days, two-week strip below" width="85%"></p>
 
 One tile per bin with “in 5 days”, a two-week strip and a line “Next: Paper · today”. A bin that's due today or tomorrow wobbles. Tap the card once it's out and it shows “✓ Out”.
 
@@ -80,6 +80,8 @@ The blueprint [Waste reminder](https://github.com/johnkily/ha-blueprints/blob/ma
 <a name="deutsch"></a>
 
 ## Deutsch
+
+<p align="center"><img src="images/karte.png" alt="Müll-Kachel-Karte: Papier steht heute schon draußen, Gelb ist morgen dran, Bio und Rest in 5 Tagen, darunter zwei Wochen als Streifen" width="70%"></p>
 
 Je Tonne eine Kachel mit „in 5 Tagen“, darunter ein Zwei-Wochen-Streifen und die Zeile „Als Nächstes: Papier · heute“. Ist eine Tonne heute oder morgen dran, wackelt sie. Tippst du die Karte an, sobald sie draußen steht, zeigt sie „✓ Draußen“.
 
