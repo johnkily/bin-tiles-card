@@ -21,7 +21,7 @@
  *
  * MIT-Lizenz · https://github.com/johnkily/bin-tiles-card
  */
-const BT_VERSION = "1.0.4";
+const BT_VERSION = "1.0.5";
 
 const BT_TEXTE = {
   de: {
@@ -290,7 +290,8 @@ class BinTilesCard extends HTMLElement {
   }
 
   _hinweis(text) {
-    return '<ha-card><div class="hinweis">' + btEsc(text) + "</div></ha-card>";
+    this._tippbar = false;
+    return '<div class="hinweis">' + btEsc(text) + "</div>";
   }
 
   _zeichnen() {
@@ -311,7 +312,14 @@ class BinTilesCard extends HTMLElement {
       else if (!daten.naechste.length) inhalt = this._hinweis(t.keine);
       else inhalt = this._karte(daten);
     }
-    this.shadowRoot.innerHTML = "<style>" + BT_STIL + "</style>" + inhalt;
+    // ha-card bleibt stehen und nur der Inhalt wird neu gezeichnet – sonst verliert card_mod bei jedem Neuzeichnen seine Stile
+    if (!this._karteEl) {
+      this.shadowRoot.innerHTML = "<style>" + BT_STIL + '</style><ha-card><div class="inhalt"></div></ha-card>';
+      this._karteEl = this.shadowRoot.querySelector("ha-card");
+      this._inhaltEl = this.shadowRoot.querySelector(".inhalt");
+    }
+    this._karteEl.classList.toggle("tippbar", !!this._tippbar);
+    this._inhaltEl.innerHTML = inhalt;
   }
 
   _karte(daten) {
@@ -373,9 +381,9 @@ class BinTilesCard extends HTMLElement {
       + "<span>" + t.naechstes + ": <b>" + gleich.map((x) => btEsc(tonnen[x.i].name)).join(" + ") + "</b> · "
       + t.tage[ziel.d.getDay()] + " " + t.datum(ziel.d) + " · " + wann + hinweis + "</span></div>";
 
-    return '<ha-card class="' + (faellig ? "tippbar" : "") + '">'
-      + '<div class="kacheln">' + kacheln + "</div>"
-      + (band ? '<div class="band">' + band + "</div>" : "") + zeile + "</ha-card>";
+    this._tippbar = !!faellig;
+    return '<div class="kacheln">' + kacheln + "</div>"
+      + (band ? '<div class="band">' + band + "</div>" : "") + zeile;
   }
 }
 
