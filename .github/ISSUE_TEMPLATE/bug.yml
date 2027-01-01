@@ -8,7 +8,7 @@ body:
     attributes:
       label: Card version / Version der Karte
       description: Shown in the Marketplace (formerly HACS). / Steht im Marketplace (früher HACS).
-      placeholder: "1.0.4"
+      placeholder: "1.0.5"
     validations:
       required: true
   - type: input
